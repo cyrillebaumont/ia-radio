@@ -1,0 +1,79 @@
+# 🩻 RadioScan AI
+
+Application d'aide à la détection de fractures radiologiques par intelligence artificielle.
+
+## Fonctionnalités
+
+- 📷 **Prise de photo directe** depuis la caméra
+- 📂 **Glisser-déposer** ou cliquer pour charger une image
+- 🔍 **Zoom jusqu'à 600%** avec déplacement libre
+- ✏️ **6 outils d'annotation** (zone, flèche, cercle, mesure, texte)
+- 🎯 **Zone IA automatique** sur la zone suspecte
+- 🖼️ **Contrôles image** (luminosité, contraste, négatif)
+- 📋 **Historique** des 10 dernières analyses
+- 🚨 **Rapport clinique** complet (type, confiance, urgence, recommandation)
+
+## Types de fractures détectés
+
+- ⚡ Trait de fracture
+- 🌀 Fracture spiroïde
+- 🔶 Fracture motte de beurre
+- 🌿 Fracture bois vert
+- ⚠️ Fractures multiples
+
+## Installation locale
+
+```bash
+# 1. Installer les dépendances
+npm install
+
+# 2. Lancer en développement
+npm run dev
+
+# 3. Ouvrir http://localhost:5173
+```
+
+## Déploiement sur Vercel (5 minutes)
+
+### Méthode 1 — Interface web (recommandée)
+
+1. Créez un compte sur **vercel.com**
+2. Cliquez **"Add New Project"**
+3. Importez ce dossier (zippé ou via GitHub)
+4. Cliquez **"Deploy"** — c'est tout !
+
+### Méthode 2 — CLI
+
+```bash
+# Installer Vercel CLI
+npm install -g vercel
+
+# Déployer
+vercel
+
+# Suivre les instructions, puis :
+vercel --prod
+```
+
+### Méthode 3 — Via GitHub
+
+1. Créez un repo GitHub avec ce code
+2. Connectez le repo à Vercel
+3. Chaque `git push` redéploie automatiquement
+
+## Clé API Anthropic
+
+L'application utilise l'API Anthropic Claude Vision.
+La clé API est gérée automatiquement via claude.ai.
+
+Si vous déployez en standalone, ajoutez dans Vercel :
+- Variable d'environnement : `VITE_ANTHROPIC_API_KEY`
+- Modifiez `src/App.jsx` ligne fetch pour utiliser `import.meta.env.VITE_ANTHROPIC_API_KEY`
+
+## ⚕️ Avertissement médical
+
+Cet outil est une **aide à la lecture radiologique**.
+Il ne remplace **en aucun cas** le diagnostic d'un radiologue ou d'un médecin qualifié.
+
+---
+Développé avec React + Vite + Claude AI
